@@ -1,0 +1,8 @@
+# Audio files (kept locally, excluded from GitHub)
+audio/
+*.m4a
+*.mp3
+*.wav
+*.ogg
+*.opus
+*.flac
