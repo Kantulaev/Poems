@@ -1,0 +1,81 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --canvas: #F9F7F2;
+  --surface: #F2EEE6;
+  --surface-elevated: #FCFBF8;
+  --ink: #1F1B18;
+  --ink-secondary: #5B544C;
+  --ink-muted: #787066;
+  --rule: #E0D9CC;
+  --rule-strong: #C9BFAE;
+  --accent: #9B2C2C;
+  --accent-hover: #7F2323;
+  --accent-soft: rgba(155, 44, 44, 0.08);
+}
+
+.dark {
+  --canvas: #141210;
+  --surface: #1D1A17;
+  --surface-elevated: #231F1B;
+  --ink: #EDE8DF;
+  --ink-secondary: #B9B1A5;
+  --ink-muted: #8E867B;
+  --rule: #2F2924;
+  --rule-strong: #433B34;
+  --accent: #CE524B;
+  --accent-hover: #DF665F;
+  --accent-soft: rgba(206, 82, 75, 0.14);
+}
+
+@layer base {
+  html {
+    background-color: var(--canvas);
+    color: var(--ink);
+    font-family: 'DM Sans', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--canvas);
+    color: var(--ink);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  button,
+  a {
+    outline-color: var(--accent);
+  }
+}
+
+.font-serif-cn {
+  font-family: 'Cormorant Garamond', 'Noto Serif SC', 'Songti SC', Georgia, serif;
+}
+
+.font-sans-cn {
+  font-family: 'DM Sans', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
