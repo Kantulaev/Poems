@@ -436,9 +436,10 @@ export interface Library {
 }
 
 export function createLibrary(rootDir: string): Library {
-  const poemsDir = path.join(rootDir, 'poems');
-  const authorsDir = path.join(rootDir, 'authors');
-  const collectionsDir = path.join(rootDir, 'collections');
+  const archiveDir = path.join(rootDir, 'Poems_all');
+  const poemsDir = path.join(archiveDir, 'poems');
+  const authorsDir = path.join(archiveDir, 'authors');
+  const collectionsDir = path.join(archiveDir, 'collections');
 
   // 1. Parse authors first so we can attach biographies to poems
   const authorMeta = new Map<string, { name: string; dynasty: string; bio: string; archiveCount: number }>();
@@ -475,7 +476,7 @@ export function createLibrary(rootDir: string): Library {
   const poemsByAuthor = new Map<string, PoemSummary[]>();
 
   for (const fullPath of poemFiles) {
-    const relPath = path.relative(rootDir, fullPath).split(path.sep).join('/');
+    const relPath = path.relative(archiveDir, fullPath).split(path.sep).join('/');
     const parts = relPath.split('/');
     const dynastyFolder = parts[1] || '';
     const dInfo = parseDynastyFolder(dynastyFolder);
@@ -730,6 +731,6 @@ export function createLibrary(rootDir: string): Library {
     tags,
     totalArchiveWorks: 913,
     importedPoemCount: poems.length,
-    missingAudioCount: fs.existsSync(path.join(rootDir, 'audio')) ? 0 : poems.length,
+    missingAudioCount: fs.existsSync(path.join(archiveDir, 'audio')) ? 0 : poems.length,
   };
 }
